@@ -1,0 +1,802 @@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL & T-SQL Final Hazırlık Hub'ı</title>
+    <!-- FontAwesome için harici ikon kütüphanesi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --primary-light: #e8f0fe;
+            --text-main: #202124;
+            --text-sub: #5f6368;
+            --bg-main: #ffffff;
+            --bg-sub: #f8f9fa;
+            --border: #dadce0;
+            --code-bg: #202124;
+            --analogy-bg: #fef7e0;
+            --analogy-border: #f4b400;
+            --analogy-text: #b06000;
+            
+            /* Syntax Highlight Renkleri */
+            --syn-keyword: #f28b82;
+            --syn-func: #aecbfa;
+            --syn-var: #81c995;
+            --syn-str: #ffd666;
+            --syn-comment: #9aa0a6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Üst Sabit Menü (Navbar) */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .nav-brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .pdf-btn {
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(26,115,232,0.2);
+        }
+
+        .pdf-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(26,115,232,0.3);
+        }
+
+        /* Mobil Uyumlu Yatay Konu Listesi */
+        .topic-nav-container {
+            position: sticky;
+            top: 65px;
+            background-color: var(--bg-sub);
+            border-bottom: 1px solid var(--border);
+            z-index: 90;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            padding: 6px 0;
+        }
+
+        .topic-nav-container::-webkit-scrollbar {
+            display: none; /* Kaydırma çubuğunu gizle */
+        }
+
+        .topic-nav {
+            display: inline-flex;
+            padding: 4px 20px;
+            gap: 10px;
+        }
+
+        .topic-link {
+            display: inline-block;
+            padding: 8px 18px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .topic-link.active, .topic-link:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Ana İçerik Alanı */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        /* Karşılama Paneli (Hero) */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+            border-radius: 16px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(26,115,232,0.15);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Konu Kartları */
+        .section-card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 36px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            scroll-margin-top: 140px; /* Menüye tıklandığında başlığın yukarıda kalmaması için */
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Mala Anlatır Gibi İndikatör Kutuları */
+        .analogy-card {
+            background-color: var(--analogy-bg);
+            border-left: 5px solid var(--analogy-border);
+            color: var(--analogy-text);
+            padding: 18px;
+            border-radius: 4px 12px 12px 4px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .analogy-card strong {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+            color: #855000;
+        }
+
+        /* Gelişmiş Editör Görünümlü Kod Bloğu */
+        .code-container {
+            background-color: var(--code-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .code-header {
+            background-color: #2d3033;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #9aa0a6;
+            font-size: 0.8rem;
+            font-family: 'Consolas', monospace;
+            border-bottom: 1px solid #3c4043;
+        }
+
+        .code-header .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot-r { background-color: #f28b82; }
+        .dot-y { background-color: #fdd663; }
+        .dot-g { background-color: #81c995; }
+
+        .code-body {
+            padding: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        pre {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.92rem;
+            color: #e8eaed;
+            margin: 0;
+        }
+
+        /* Renkli Kod Vurgulama Yapısı (Syntax Highlight) */
+        .kwd { color: var(--syn-keyword); font-weight: bold; }
+        .fnc { color: var(--syn-func); }
+        .var { color: var(--syn-var); }
+        .str { color: var(--syn-str); }
+        .cmt { color: var(--syn-comment); font-style: italic; }
+
+        /* Sorgu Çıktısı / Tablo Yapısı */
+        .output-container {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background-color: var(--bg-sub);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .output-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-main);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--bg-sub);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(248,249,250,0.6);
+        }
+
+        /* Prosedür Hata Çıktı Tasarımı */
+        .error-box {
+            background-color: #fce8e6;
+            border: 1px solid #fad2cf;
+            color: #c5221f;
+            font-family: 'Consolas', monospace;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            line-height: 1.5;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Karşılaştırma Tablosu Özel Stili */
+        .compare-table th {
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.9rem;
+            text-transform: none;
+        }
+
+        .compare-table td {
+            white-space: normal;
+        }
+
+        /* Alt Bilgi */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 80px;
+            background-color: var(--bg-sub);
+        }
+
+        footer p {
+            margin-bottom: 6px;
+        }
+
+        /* Mobil Ekran İyileştirmeleri */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .section-card {
+                padding: 18px;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            pre {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Sabit Navigasyon Çubuğu -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-server"></i>SQL FINAL
+        </div>
+        <a href="SQL.pdf" target="_blank" class="pdf-btn">
+            <i class="fa-solid fa-file-pdf"></i> PDF Rehberi Aç
+        </a>
+    </nav>
+
+    <!-- Sağa Sola Kaydırılabilir Akıllı Menü -->
+    <div class="topic-nav-container">
+        <div class="topic-nav">
+            <a href="#scalar-func" class="topic-link active">Scalar Functions</a>
+            <a href="#table-func" class="topic-link">Table Functions</a>
+            <a href="#loops" class="topic-link">Loops & Data Gen</a>
+            <a href="#joins" class="topic-link">Advanced JOIN</a>
+            <a href="#sp" class="topic-link">Stored Procedures</a>
+            <a href="#diff" class="topic-link">Func vs SP Farkları</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Giriş Bölümü -->
+        <div class="hero">
+            <h1>T-SQL Programlama Mobil Çalışma Portalı</h1>
+            <p>Vize konuları zaten PDF rehberinde var! Bu portal, tamamen finalde fark yaratacak döngüler, akıllı fonksiyonlar, prosedürler ve hata yakalama senaryoları için sıfırdan tasarlanmıştır.</p>
+        </div>
+
+        <!-- BÖLÜM 1: SCALAR FUNCTIONS -->
+        <section id="scalar-func" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-calculator" style="color: var(--primary);"></i> 1. Scalar Functions (Tek Değer Döndüren)
+            </div>
+            
+            <div class="analogy-card">
+                <strong><i class="fa-solid fa-lightbulb"></i> Mala Anlatır Gibi Mantığı:</strong>
+                Fırına malzemeyi (Parametreyi) veriyorsun, içeride tek bir ekmek pişiyor ve fırın sana sadece o ekmeği geri fırlatıyor (Yani tek bir sayı, tek bir metin veya tek bir tarih). C#'taki standard <code>double Hesapla(int id)</code> metodunun SQLcesidir. Ana sorguların (<code>SELECT</code>) içine kolon gibi gömebilirsin.
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+                    <span>CREATE FUNCTION dbo.toplamtutar</span>
+                </div>
+                <div class="code-body">
+                    <pre><span class="kwd">CREATE FUNCTION</span> dbo.toplamtutar(<span class="var">@ITEMID</span> <span class="kwd">INT</span>)
+<span class="kwd">RETURNS</span> <span class="kwd">FLOAT</span>
+<span class="kwd">AS</span>
+<span class="kwd">BEGIN</span>
+    <span class="kwd">DECLARE</span> <span class="var">@RESULT</span> <span class="kwd">FLOAT</span>;
+    
+    <span class="cmt">-- Gelen ürün ID'sine göre sipariş detaylarındaki toplam ciroyu hesaplayıp kutuya atıyoruz</span>
+    <span class="kwd">SELECT</span> <span class="var">@RESULT</span> = <span class="fnc">SUM</span>(LINETOTAL) 
+    <span class="kwd">FROM</span> ORDERDETAILS 
+    <span class="kwd">WHERE</span> ITEMID = <span class="var">@ITEMID</span>;
+    
+    <span class="kwd">RETURN</span> <span class="var">@RESULT</span>; <span class="cmt">-- Geriye sadece tek bir sayı (toplam para miktarı) döndürür</span>
+<span class="kwd">END</span></pre>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <div class="output-title"><i class="fa-solid fa-magnifying-glass"></i> Sınav Soru Tipi: Nasıl Çağrılır ve Çıktısı Ne Olur?</div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Çalıştırma Kodu:</strong> <code>SELECT ID, ITEMNAME, dbo.toplamtutar(ID) AS ToplamCiro FROM ITEMS;</code></p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ITEMNAME</th>
+                                <th>ToplamCiro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>PIL KODAK XTRA HEAVY 9 V</td>
+                                <td>362.9840</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>PIL KODAK AA*2 ALKALIN KALEM</td>
+                                <td>282.3440</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>OYUNCAK KUTUDA RENKLI SACLI BEBEK</td>
+                                <td>3581.7352</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: TABLE-VALUED FUNCTIONS -->
+        <section id="table-func" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-table-cells" style="color: var(--primary);"></i> 2. Table-Valued Functions (Tablo Döndüren)
+            </div>
+            
+            <div class="analogy-card">
+                <strong><i class="fa-solid fa-lightbulb"></i> Mala Anlatır Gibi Mantığı:</strong>
+                Bu sefer fırına malzeme atınca sana tek bir ekmek vermiyor; koca bir tepsi dolusu farklı yiyecek veriyor. Yani geriye dönen şey tek bir sayı değil, satırları ve kolonları olan <strong>komple bir tablodur</strong>! Bu yüzden bu fonksiyonu çağırırken sanki gerçek bir tablodan veri çekiyormuş gibi <code>FROM dbo.fonksiyon()</code> yazarız.
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+                    <span>CREATE FUNCTION dbo.ozet</span>
+                </div>
+                <div class="code-body">
+                    <pre><span class="kwd">CREATE FUNCTION</span> dbo.ozet(<span class="var">@itemid</span> <span class="kwd">INT</span>)
+<span class="kwd">RETURNS TABLE</span>
+<span class="kwd">AS</span>
+<span class="kwd">RETURN</span> (
+    <span class="kwd">SELECT</span> 
+        i.ID, i.ITEMNAME,
+        <span class="fnc">SUM</span>(o.AMOUNT) <span class="kwd">AS</span> <span class="str">'Toplam Adet'</span>,
+        <span class="fnc">SUM</span>(o.LINETOTAL) <span class="kwd">AS</span> <span class="str">'Toplam Tutar'</span>,
+        <span class="fnc">AVG</span>(o.UNITPRICE) <span class="kwd">AS</span> <span class="str">'Ortalama Fiyat'</span>
+    <span class="kwd">FROM</span> ITEMS i
+    <span class="kwd">JOIN</span> ORDERDETAILS o <span class="kwd">ON</span> o.ITEMID = i.ID
+    <span class="kwd">WHERE</span> i.ID = <span class="var">@itemid</span>
+    <span class="kwd">GROUP BY</span> i.ID, i.ITEMNAME
+)</pre>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <div class="output-title"><i class="fa-solid fa-magnifying-glass"></i> Sınav Soru Tipi: Nasıl Çağrılır ve Çıktısı Ne Olur?</div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Çalıştırma Kodu:</strong> <code>SELECT * FROM dbo.ozet(15);</code></p>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ITEMNAME</th>
+                                <th>Toplam Adet</th>
+                                <th>Toplam Tutar</th>
+                                <th>Ortalama Fiyat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15</td>
+                                <td>OYUNCAK KUTUDA RENKLI SACLI BEBEK</td>
+                                <td>41</td>
+                                <td>3581.7352</td>
+                                <td>87.7157</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: LOOPS AND TEST DATA GENERATION -->
+        <section id="loops" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-arrows-spin" style="color: var(--primary);"></i> 3. Döngüler ve Otomatik Veri Üretimi (WHILE)
+            </div>
+            
+            <div class="analogy-card">
+                <strong><i class="fa-solid fa-lightbulb"></i> Mala Anlatır Gibi Mantığı:</strong>
+                Hoca sınavda sana "Döngü kurarak saniyeler içinde 100 tane sensör sıcaklık verisini otomatik ekle" dediğinde tek tek 100 satır INSERT yazılmaz. Bir sayaç açarsın, şartı koyarsın (<code>WHILE @i <= 100</code>). Kod bloklarını kapsasın diye C#'taki süslü parantez <code>{ }</code> yerine SQL'de <code>BEGIN</code> ve <code>END</code> kullanırsın. En altta da sayacı artırırsın, biter!
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+                    <span>Döngü ile Rastgele Veri Simülasyonu</span>
+                </div>
+                <div class="code-body">
+                    <pre><span class="kwd">DECLARE</span> <span class="var">@i</span> <span class="kwd">INT</span> = 1;
+<span class="kwd">DECLARE</span> <span class="var">@devicename</span> <span class="kwd">VARCHAR</span>(20);
+<span class="kwd">DECLARE</span> <span class="var">@currentvalue</span> <span class="kwd">FLOAT</span>;
+
+<span class="kwd">WHILE</span> <span class="var">@i</span> <= 100
+<span class="kwd">BEGIN</span>
+    <span class="cmt">-- Dinamik metin birleştirme ile otomatik cihaz adı yapıyoruz: 'THERMOMETER-1' gibi</span>
+    <span class="kwd">SET</span> <span class="var">@devicename</span> = <span class="str">'THERMOMETER-'</span> + <span class="fnc">CONVERT</span>(<span class="kwd">VARCHAR</span>, <span class="var">@i</span>);
+    
+    <span class="cmt">-- RAND() yardımıyla 18 ile 23 derece arası virgülden sonra 2 basamaklı rastgele değer yapıyoruz</span>
+    <span class="kwd">SET</span> <span class="var">@currentvalue</span> = <span class="fnc">ROUND</span>(18 + <span class="fnc">RAND</span>() * 5, 2); 
+    
+    <span class="cmt">-- Sanal olarak üretilen her datayı tabloya otomatik fırlatıyoruz</span>
+    <span class="kwd">INSERT INTO</span> LAB01(DEVICENAME, CURRENTVALUE) 
+    <span class="kwd">VALUES</span> (<span class="var">@devicename</span>, <span class="var">@currentvalue</span>);
+    
+    <span class="cmt">-- UNUTMA: Sayacı artırmazsan sonsuz döngü olur, sistem çöker!</span>
+    <span class="kwd">SET</span> <span class="var">@i</span> = <span class="var">@i</span> + 1;
+<span class="kwd">END</span></pre>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <div class="output-title"><i class="fa-solid fa-database"></i> Arka Planda Otomatik Oluşan Tablo (LAB01):</div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>DEVICENAME</th>
+                                <th>CURRENTVALUE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>THERMOMETER-1</td>
+                                <td>21.81</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>THERMOMETER-2</td>
+                                <td>19.43</td>
+                            </tr>
+                            <tr>
+                                <td>...</td>
+                                <td>...</td>
+                                <td>...</td>
+                            </tr>
+                            <tr>
+                                <td>100</td>
+                                <td>THERMOMETER-100</td>
+                                <td>22.59</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4: ADVANCED JOIN -->
+        <section id="joins" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-link" style="color: var(--primary);"></i> 4. Zincirleme Çoklu Tablo Birleştirme (Advanced JOIN)
+            </div>
+            
+            <div class="analogy-card">
+                <strong><i class="fa-solid fa-lightbulb"></i> Mala Anlatır Gibi Mantığı:</strong>
+                Gerçek projelerde tüm veriler tek bir tabloda durmaz (Normalizasyon kuralı). Sipariş tablosu ayrı, adres ayrı, ilçe ayrıdır. Hoca sınavda "Sipariş verisinin yanına müşterinin adını, gittiği şehri ve ilçeyi getir" dediğinde panik yok! Lego birleştirir gibi ortak ID alanları (Primary Key - Foreign Key) üzerinden köprüleri ardı ardına kuracaksın.
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+                    <span>5 Farklı Tabloyu Birleştiren Dev Sorgu</span>
+                </div>
+                <div class="code-body">
+                    <pre><span class="kwd">SELECT</span> 
+    o.ID <span class="kwd">AS</span> ORDERID, 
+    o.DATE_ <span class="kwd">AS</span> SiparisTarihi, 
+    u.USERNAME_ <span class="kwd">AS</span> KullaniciAdi, 
+    u.NAMESURNAME <span class="kwd">AS</span> AdSoyad, 
+    a.ADDRESSTEXT <span class="kwd">AS</span> AdresDetay,
+    c.CITY <span class="kwd">AS</span> Sehir, 
+    t.TOWN <span class="kwd">AS</span> Ilce
+<span class="kwd">FROM</span> ORDERS o
+<span class="kwd">JOIN</span> USERS u <span class="kwd">ON</span> u.ID = o.USERID           <span class="cmt">-- Köprü 1: Siparişi veren müşteriyi bağla</span>
+<span class="kwd">JOIN</span> ADDRESS a <span class="kwd">ON</span> a.ID = o.ADDRESSID      <span class="cmt">-- Köprü 2: Siparişin kargo adresini bağla</span>
+<span class="kwd">JOIN</span> CITIES c <span class="kwd">ON</span> c.ID = a.CITYID          <span class="cmt">-- Köprü 3: Adresin bağlı olduğu şehri bul</span>
+<span class="kwd">JOIN</span> TOWNS t <span class="kwd">ON</span> t.ID = a.TOWNID            <span class="cmt">-- Köprü 4: Adresin bağlı olduğu ilçeyi bul</span>
+<span class="kwd">WHERE</span> o.ID = 17100;</pre>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <div class="output-title"><i class="fa-solid fa-table"></i> Sınavda Kağıda Yazman Gereken Tablo Çıktısı:</div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ORDERID</th>
+                                <th>SiparisTarihi</th>
+                                <th>KullaniciAdi</th>
+                                <th>AdSoyad</th>
+                                <th>Sehir</th>
+                                <th>Ilce</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>17100</td>
+                                <td>2019-05-23 10:18:50</td>
+                                <td>R_BAVCIC</td>
+                                <td>Rüzgar BAVÇİÇ</td>
+                                <td>TOKAT</td>
+                                <td>TURHAL</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 5: STORED PROCEDURES -->
+        <section id="sp" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-gears" style="color: var(--primary);"></i> 5. Saklı Yordamlar (Stored Procedures) & Güvenlik Blokları
+            </div>
+            
+            <div class="analogy-card">
+                <strong><i class="fa-solid fa-lightbulb"></i> Mala Anlatır Gibi Mantığı:</strong>
+                Stored Procedure, veritabanının fabrikasındaki otomatik kahve makinesidir. Parametrelerini verirsin (Şeker, kahve miktarı), düğmesine basarsın (<code>EXEC</code>), o arka planda her şeyi karıştırıp fincana doldurur. Eğer kullanıcı yanlış malzeme verirse (Örn: 1 yıllık veri çekip sunucuyu yormaya çalışırsa) makine hata verir. İşte bu güvenlik frenine <code>RAISERROR</code> diyoruz.
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+                    <span>Prosedür Oluşturma - SP_GETORDERS</span>
+                </div>
+                <div class="code-body">
+                    <pre><span class="kwd">CREATE PROCEDURE</span> SP_GETORDERS
+    <span class="var">@USERNAME</span> <span class="kwd">VARCHAR</span>(100),
+    <span class="var">@BEGDATE</span> <span class="kwd">DATE</span>,
+    <span class="var">@ENDDATE</span> <span class="kwd">DATE</span>,
+    <span class="var">@CITY</span> <span class="kwd">VARCHAR</span>(20)
+<span class="kwd">AS</span>
+<span class="kwd">BEGIN</span>
+    <span class="cmt">-- GÜVENLİK FRENİ: İstenen tarih farkı 3 aydan fazlaysa sunucu işlemcisini korumak için engelle!</span>
+    <span class="kwd">IF</span> <span class="fnc">DATEDIFF</span>(MONTH, <span class="var">@BEGDATE</span>, <span class="var">@ENDDATE</span>) > 3
+    <span class="kwd">BEGIN</span>
+        <span class="cmt">-- Kırmızı hata fırlat ve prosedürü alt sorgulara indirmeden derhal durdur (RETURN)</span>
+        <span class="fnc">RAISERROR</span> (<span class="str">'LÜTFEN EN FAZLA 3 AYLIK VERİ ÇEKİNİZ!'</span>, 16, 1);
+        <span class="kwd">RETURN</span>; 
+    <span class="kwd">END</span>
+
+    <span class="cmt">-- Hata yoksa ana raporlama sorgusunu çalıştır</span>
+    <span class="kwd">SELECT</span> o.ID, o.DATE_, u.USERNAME_, c.CITY
+    <span class="kwd">FROM</span> ORDERS o
+    <span class="kwd">JOIN</span> USERS u <span class="kwd">ON</span> u.ID = o.USERID
+    <span class="kwd">JOIN</span> ADDRESS a <span class="kwd">ON</span> a.ID = o.ADDRESSID
+    <span class="kwd">JOIN</span> CITIES c <span class="kwd">ON</span> c.ID = a.CITYID
+    <span class="kwd">WHERE</span> u.USERNAME_ <span class="kwd">LIKE</span> <span class="var">@USERNAME</span> 
+    <span class="kwd">AND</span> o.DATE_ <span class="kwd">BETWEEN</span> <span class="var">@BEGDATE</span> <span class="kwd">AND</span> <span class="var">@ENDDATE</span>;
+<span class="kwd">END</span></pre>
+                </div>
+            </div>
+
+            <div class="output-container">
+                <div class="output-title"><i class="fa-solid fa-triangle-exclamation"></i> Sınavda Karşına Çıkacak Hata Sorusu:</div>
+                <p style="font-size: 0.9rem; margin-bottom: 6px;"><strong>Hatalı Çalıştırma Kodu (4 aylık aralık girildi):</strong></p>
+                <p><code>EXEC SP_GETORDERS @USERNAME='%', @BEGDATE='20190101', @ENDDATE='20190510', @CITY='%';</code></p>
+                <div class="error-box">
+                    Msg 50000, Level 16, State 1, Procedure SP_GETORDERS, Line 11<br>
+                    LÜTFEN EN FAZLA 3 AYLIK VERİ ÇEKİNİZ!
+                </div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6: FUNCTION VS SP DIFFERENCES -->
+        <section id="diff" class="section-card">
+            <div class="section-title">
+                <i class="fa-solid fa-code-compare" style="color: var(--primary);"></i> 6. Sınavın Banko Sorususu: Fonksiyon ile Prosedür Farkları
+            </div>
+            
+            <p style="margin-bottom: 16px; font-size: 0.95rem; color: var(--text-sub);">Hoca teorik sorularda, boşluk doldurmalarda veya testlerde bu tabloyu kesinlikle soracaktır. İyi ezberle!</p>
+
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Kriter Bilgisi</th>
+                            <th>Function (Kullanıcı Fonksiyonu)</th>
+                            <th>Stored Procedure (Saklı Yordam)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sorgu (SELECT) içinde kullanım</strong></td>
+                            <td><span style="color:#137333; font-weight:bold;"><i class="fa-solid fa-check"></i> EVET</span> (Kolon gibi SELECT içine doğrudan yazılır)</td>
+                            <td><span style="color:#c5221f; font-weight:bold;"><i class="fa-solid fa-xmark"></i> HAYIR</span> (SELECT sorgularının içine gömülemez)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nasıl Tetiklenir / Çalıştırılır?</strong></td>
+                            <td><code>SELECT dbo.FonksiyonAdi()</code></td>
+                            <td><code>EXEC ProsedurAdi</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Veri Tabanını Değiştirme (INSERT/UPDATE)</strong></td>
+                            <td><span style="color:#c5221f; font-weight:bold;"><i class="fa-solid fa-xmark"></i> HAYIR</span> (Sadece veri okur, tabloları modifiye edemez)</td>
+                            <td><span style="color:#137333; font-weight:bold;"><i class="fa-solid fa-check"></i> EVET</span> (Her türlü tablo kaydını değiştirebilir)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hata Yönetimi (RAISERROR)</strong></td>
+                            <td><span style="color:#c5221f; font-weight:bold;"><i class="fa-solid fa-xmark"></i> HAYIR</span> (İçinde hata fırlatma mimarisi kullanılamaz)</td>
+                            <td><span style="color:#137333; font-weight:bold;"><i class="fa-solid fa-check"></i> EVET</span> (Gelişmiş hata yönetim blokları barındırır)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>İstanbul Kültür Üniversitesi - Bilgisayar Programcılığı Bölümü</p>
+        <p style="opacity: 0.7;">Veritabanı Yönetim Sistemleri II - Final Hazırlık Hub &copy; 2026</p>
+    </footer>
+
+    <!-- Aktif Linkleri Yakalayan ve Menüyü Düzenleyen Küçük Akıllı Kod Scripti -->
+    <script>
+        const links = document.querySelectorAll('.topic-link');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                links.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
